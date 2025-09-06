@@ -3,7 +3,7 @@
 **Notice:**
 
 The API and proxy required to play anime are not provided in this repository due to copyright restrictions. You are free to rebrand, modify, or repurpose this site as you wish, since it will no longer be hosted or updated by me.
-VampAnime is a simple front‑end application for discovering anime and watching your watching progress. It retrieves data from the public [AniList](https://anilist.co/) GraphQL API and stores progress locally in your browser.
+VampAnime is a simple front‑end application for discovering anime and watching your anime. It retrieves data from the public [AniList](https://anilist.co/) GraphQL API and stores progress locally in your browser.
 
 ## Usage
 
