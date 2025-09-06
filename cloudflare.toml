@@ -1,0 +1,6 @@
+name = "vampanime-dev"
+compatibility_date = "2024-01-01"
+
+[build]
+command = "true"
+output_directory = "public"

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VampAnime - Your Ultimate Anime Destination</title>
+    <meta name="description" content="VampAnime a anime streaming site made entirely from Cloudflare.">
+    <link rel="icon" href="https://yourcdnlink.com/your-icon.ico">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yoursite.com/">
+    <meta property="og:image" content="https://yourcdnlink.com/your-image.jpg">
+    <link rel="preconnect" href="https://yoursite.com">
+    <link rel="preconnect" href="https://yourcdnlink.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="prefetch" href="/app.html" as="document">
+    <link rel="prefetch" href="/info.html" as="document">
+    <link rel="prefetch" href="/anime_details.html" as="document">
+    <script src ="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+     
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        
+        .glass-ui {
+            background: rgba(26, 26, 26, 0.6); 
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem; 
+        }
+
+        
+        .background-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-glow::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background-image: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(236, 72, 153, 0) 60%);
+            top: -100px;
+            left: -100px;
+            animation: glow-move 25s infinite;
+        }
+        
+        .background-glow::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background-image: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0) 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: glow-move-2 30s infinite;
+        }
+
+        @keyframes glow-move {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30vw, 40vh) rotate(90deg); }
+            50% { transform: translate(60vw, 10vh) rotate(180deg); }
+            75% { transform: translate(20vw, 80vh) rotate(270deg); }
+        }
+        
+        @keyframes glow-move-2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-40vw, -30vh) rotate(-90deg); }
+            50% { transform: translate(-20vw, 20vh) rotate(-180deg); }
+            75% { transform: translate(-50vw, -50vh) rotate(-270deg); }
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f472b6;
+        }
+
+        
+        .hero-section {
+            height: 60vh;
+            min-height: 450px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, #0a0a0a 5%, transparent 50%),
+                        linear-gradient(to right, #0a0a0a 10%, transparent 60%);
+        }
+
+        .anime-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .anime-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.4);
+        }
+        
+        .carousel-container {
+            -ms-overflow-style: none; 
+            scrollbar-width: none; 
+        }
+        
+        .carousel-container::-webkit-scrollbar {
+            display: none; 
+        }
+        
+        
+        #details-view {
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .btn-primary {
+            background-color: #ec4899;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #f472b6;
+        }
+
+        .btn-secondary {
+            background-color: rgba(75, 85, 99, 0.5);
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(107, 114, 128, 0.5);
+        }
+        
+        
+        .ghost-loading {
+            background-color: #333;
+            animation: pulse 1.5s infinite ease-in-out;
+            border-radius: 4px;
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.7;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 0.7;
+            }
+        }
+
+        
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(30, 41, 59, 0.9); 
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, top 0.3s ease-in-out;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+            top: 40px;
+        }
+
+        .message-box.success {
+            background-color: rgba(16, 185, 129, 0.9); 
+        }
+
+        .message-box.error {
+            background-color: rgba(239, 68, 68, 0.9); 
+        }
+
+        .message-box.info {
+            background-color: rgba(59, 130, 246, 0.9); 
+        }
+
+        
+        #dropdown-backdrop {
+            pointer-events: none; 
+            z-index: 45; 
+        }
+
+        
+        .glass-ui:has(#comments-list) {
+            position: relative;
+            z-index: 40;
+        }
+
+        
+        .glass-ui:has(#video-player),
+        .glass-ui:has(#video-title),
+        aside .glass-ui,
+        header#app-header,
+        footer.glass-ui {
+            position: relative;
+            z-index: 60;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="background-glow"></div>
+
+
+    <div id="customMessageBox" class="message-box">
+        <span id="messageText"></span>
+    </div>
+
+    
+    <div id="dropdown-backdrop" class="fixed inset-0 bg-black/40 z-40 hidden"></div>
+
+    
+    <div id="app-container" class="w-full min-h-screen">
+        
+        
+        <header id="app-header" class="glass-ui fixed top-4 left-4 right-4 z-50 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <h1 class="text-2xl font-black text-pink-400 tracking-wider">VampAnime</h1>
+                <nav class="hidden md:flex items-center gap-6 text-gray-300">
+                    <a href="/index" class="hover:text-pink-400 transition-colors">Home</a>
+                    <a href="#" class="hover:text-pink-400 transition-colors">Browse</a>
+                    <a href="#" class="hover:text-pink-400 transition-colors">My List</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search..." class="glass-ui bg-transparent border-none rounded-full py-2 px-4 w-40 md:w-64 focus:ring-2 focus:ring-pink-400 focus:outline-none transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <a href="/account" class="text-2xl text-gray-300 hover:text-pink-400 cursor-pointer transition-colors"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </header>
+
+        <main class="container mx-auto flex-grow p-4 md:flex md:space-x-4 pt-28">
+            
+            <section class="flex-grow md:w-3/4">
+                <div class="glass-ui rounded-lg shadow-lg overflow-hidden mb-4">
+                    <div class="relative" style="padding-bottom: 56.25%;"> 
+                        <video id="video-player" controls crossorigin playsinline preload="metadata" class="w-full h-full object-cover absolute inset-0 rounded-lg">
+                            <source src="" type="application/x-mpegurl">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+
+                
+                <div class="glass-ui rounded-lg shadow-lg p-4 mb-4">
+                    <h2 id="video-title" class="text-xl font-semibold mb-2 ghost-loading h-7 w-3/4"></h2>
+                    <p id="video-description" class="text-gray-400 text-sm mb-4 ghost-loading h-16 w-full"></p>
+                    <div class="flex items-center flex-wrap gap-4">
+                        <div class="flex items-center space-x-1">
+                            <button class="flex items-center text-gray-400 hover:text-green-500">
+                                <i class="fa-solid fa-arrow-up w-5 h-5 mr-1"></i>
+                                <span id="likes-count" class="ghost-loading h-4 w-8"></span>
+                            </button>
+                            <button class="flex items-center text-gray-400 hover:text-red-500">
+                                <i class="fa-solid fa-arrow-down w-5 h-5 mr-1"></i>
+                                <span id="dislikes-count" class="ghost-loading h-4 w-8"></span>
+                            </button>
+                        </div>
+
+                        
+                        <div class="flex items-center gap-2 ml-auto">
+                            <label for="provider-select" class="text-sm text-gray-300">Provider</label>
+                            <div class="relative z-50">
+                                
+                                <input type="hidden" id="provider-select" value="zoro">
+                                <button id="provider-button" type="button" class="glass-ui bg-transparent border border-gray-700 text-gray-200 rounded-md py-1.5 px-3 flex items-center gap-2 hover:border-pink-400 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                                    <span id="provider-label">Zoro</span>
+                                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                                </button>
+                                <div id="provider-menu" class="absolute right-0 mt-2 w-44 glass-ui border border-gray-700 rounded-md shadow-xl hidden">
+                                    <button class="w-full text-left px-3 py-2 hover:bg-gray-700 rounded-t-md" data-value="zoro">Zoro</button>
+                                    <button class="w-full text-left px-3 py-2 hover:bg-gray-700 rounded-b-md" data-value="animepahe">AnimePahe</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="glass-ui rounded-lg shadow-lg p-4">
+                    <h3 class="text-lg font-semibold mb-3">Comments</h3>
+                    <div id="comments-list" class="space-y-4">
+                        
+                        <div class="mb-3 p-3 bg-gray-700 rounded-md ghost-loading h-16 w-full"></div>
+                        <div class="mb-3 p-3 bg-gray-700 rounded-md ghost-loading h-16 w-full"></div>
+                    </div>
+                    <form id="comment-form" class="mt-4">
+                        <textarea id="comment-text" class="w-full p-2 rounded-md bg-gray-700 border border-gray-600 focus:outline-none focus:border-pink-500" rows="3" placeholder="Add a comment..."></textarea>
+                        <button type="submit" class="mt-2 px-4 py-2 bg-pink-600 rounded-md hover:bg-pink-700 transition duration-200">Post Comment</button>
+                    </form>
+                </div>
+            </section>
+
+            
+            <aside class="md:w-1/4 mt-4 md:mt-0">
+                <div class="glass-ui rounded-lg shadow-lg p-4 h-screen flex flex-col">
+                    <h3 class="text-xl font-semibold mb-4">Episodes</h3>
+                    <div id="episode-list" class="flex-grow overflow-y-auto pr-2 episode-list-container">
+                        
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="glass-ui p-4 mt-8 shadow-inner text-center text-gray-500">
+            <p>&copy; 2025 VampAnime Watch. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="//cdn.jsdelivr.net/npm/hls.js@1.5.7" defer></script>
+    <script src="watch.js" defer></script>
+    <script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const searchInput = document.getElementById('search-input');
+            if (searchInput) {
+                searchInput.addEventListener('keypress', (event) => {
+                    if (event.key === 'Enter') {
+                        const query = searchInput.value.trim();
+                        if (query) {
+                            window.location.href = `/info?search=${encodeURIComponent(query)}`;
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

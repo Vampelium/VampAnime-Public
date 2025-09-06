@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "obfuscate": "node tools/obfuscate.js",
+    "obfuscate:on": "node tools/obfuscate.js --enabled true",
+    "obfuscate:off": "node tools/obfuscate.js --enabled false",
+    "obfuscate:public": "node tools/obfuscate.js --input public --output build-obfuscated --enabled true",
+    "obfuscate:dev": "node tools/obfuscate.js --input development --output build-obfuscated --enabled true"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11"
+  },
+  "devDependencies": {
+    "javascript-obfuscator": "^4.1.1"
+  }
+}

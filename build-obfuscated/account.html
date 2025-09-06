@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VampAnime - Account</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        
+        .glass-ui {
+            background: rgba(26, 26, 26, 0.6); 
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem; 
+        }
+
+         
+        .background-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-glow::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background-image: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(236, 72, 153, 0) 60%);
+            top: -100px;
+            left: -100px;
+            animation: glow-move 25s infinite;
+        }
+        
+        .background-glow::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background-image: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0) 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: glow-move-2 30s infinite;
+        }
+
+        @keyframes glow-move {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30vw, 40vh) rotate(90deg); }
+            50% { transform: translate(60vw, 10vh) rotate(180deg); }
+            75% { transform: translate(20vw, 80vh) rotate(270deg); }
+        }
+        
+        @keyframes glow-move-2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-40vw, -30vh) rotate(-90deg); }
+            50% { transform: translate(-20vw, 20vh) rotate(-180deg); }
+            75% { transform: translate(-50vw, -50vh) rotate(-270deg); }
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f472b6;
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            background-color: rgba(255, 255, 255, 0.05);
+            color: #f0f0f0;
+        }
+
+        .tab-button.active {
+            background-color: #ec4899;
+            color: white;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f0f0f0;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus {
+            border-color: #ec4899;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            background-color: #ec4899;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .submit-button:hover {
+            background-color: #d9408e;
+        }
+
+        
+        .message-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(30, 41, 59, 0.9); 
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out, top 0.3s ease-in-out;
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .message-box.show {
+            display: block;
+            opacity: 1;
+            top: 40px;
+        }
+
+        .message-box.success {
+            background-color: rgba(16, 185, 129, 0.9); 
+        }
+
+        .message-box.error {
+            background-color: rgba(239, 68, 68, 0.9); 
+        }
+
+        .message-box.info {
+            background-color: rgba(59, 130, 246, 0.9); 
+        }
+    </style>
+</head>
+<body>
+    <div class="background-glow"></div>
+
+    
+    <div id="customMessageBox" class="message-box">
+        <span id="messageText"></span>
+    </div>
+
+    <div class="glass-ui p-8 max-w-md w-full shadow-lg relative z-10">
+        <h2 class="text-3xl font-bold text-center mb-6 text-pink-400">VampAnime Account</h2>
+    
+        <div class="flex justify-center mb-6 space-x-4">
+            <button id="tabDatabase" class="tab-button active">VampAccount</button>
+        </div>
+
+         
+        <div id="databaseAuth" class="tab-content">
+            <div id="dbSignInForm" class="auth-form">
+                <form id="dbSignInUserForm" class="space-y-4">
+                    <div>
+                        <label for="dbSignInUsername" class="block text-sm font-medium mb-1">Username</label>
+                        <input type="text" id="dbSignInUsername" class="form-input" placeholder="yourusername" required>
+                    </div>
+                    <div>
+                        <label for="dbSignInPassword" class="block text-sm font-medium mb-1">Password</label>
+                        <input type="password" id="dbSignInPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="submit-button">Sign In (VampAccount)</button>
+                </form>
+                <p class="text-center text-sm mt-4">
+                    Don't have an account? <a href="#" id="switchToDbSignUp" class="text-pink-400 hover:underline">Sign Up</a>
+                </p>
+            </div>
+
+            <div id="dbSignUpForm" class="auth-form hidden">
+                <form id="dbSignUpUserForm" class="space-y-4">
+                    <div>
+                        <label for="dbSignUpUsername" class="block text-sm font-medium mb-1">Username</label>
+                        <input type="text" id="dbSignUpUsername" class="form-input" placeholder="newusername" required>
+                    </div>
+                    <div>
+                        <label for="dbSignUpPassword" class="block text-sm font-medium mb-1">Password</label>
+                        <input type="password" id="dbSignUpPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <div>
+                        <label for="dbConfirmPassword" class="block text-sm font-medium mb-1">Confirm Password</label>
+                        <input type="password" id="dbConfirmPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="submit-button">Sign Up (VampAccount)</button>
+                </form>
+                <p class="text-center text-sm mt-4">
+                    Already have an account? <a href="#" id="switchToDbSignIn" class="text-pink-400 hover:underline">Sign In</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        
+        const messageBox = document.getElementById('customMessageBox');
+        const messageText = document.getElementById('messageText');
+        let messageTimeout;
+
+        function showMessage(message, type = 'info', duration = 3000) {
+            
+            if (messageTimeout) {
+                clearTimeout(messageTimeout);
+            }
+
+            messageText.textContent = message;
+            messageBox.className = `message-box show ${type}`; 
+
+            messageTimeout = setTimeout(() => {
+                messageBox.classList.remove('show');
+            }, duration);
+        }
+
+        
+        const dbSignInForm = document.getElementById('dbSignInForm');
+        const dbSignUpForm = document.getElementById('dbSignUpForm');
+        const switchToDbSignUp = document.getElementById('switchToDbSignUp');
+        const switchToDbSignIn = document.getElementById('switchToDbSignIn');
+        const dbSignInUserForm = document.getElementById('dbSignInUserForm');
+        const dbSignUpUserForm = document.getElementById('dbSignUpUserForm');
+
+        
+        switchToDbSignUp.addEventListener('click', (e) => {
+            e.preventDefault();
+            dbSignInForm.classList.add('hidden');
+            dbSignUpForm.classList.remove('hidden');
+        });
+
+        switchToDbSignIn.addEventListener('click', (e) => {
+            e.preventDefault();
+            dbSignUpForm.classList.add('hidden');
+            dbSignInForm.classList.remove('hidden');
+        });
+
+        
+        dbSignInUserForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = dbSignInUserForm.dbSignInUsername.value;
+            const password = dbSignInUserForm.dbSignInPassword.value;
+
+            try {
+                const response = await fetch('/db_signin', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(data.message + ' User ID: ' + data.user_id, 'success');
+                    localStorage.setItem('user_id', data.user_id); // Store user_id
+                    window.location.href = '/index';
+                } else {
+                    showMessage(`Database Sign in failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error during database sign in fetch:', error);
+                showMessage('An unexpected error occurred during database sign in. Ensure backend is running.', 'error');
+            }
+        });
+
+        
+        dbSignUpUserForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = dbSignUpUserForm.dbSignUpUsername.value;
+            const password = dbSignUpUserForm.dbSignUpPassword.value;
+            const confirmPassword = dbSignUpUserForm.dbConfirmPassword.value;
+
+            if (password !== confirmPassword) {
+                showMessage('Passwords do not match!', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/db_signup', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password }),
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showMessage(data.message, 'success');
+
+                    dbSignInForm.classList.remove('hidden');
+                    dbSignUpForm.classList.add('hidden');
+                } else {
+                    showMessage(`Database Sign up failed: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                console.error('Error during database sign up fetch:', error);
+                showMessage('An unexpected error occurred during database sign up. Ensure backend is running.', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

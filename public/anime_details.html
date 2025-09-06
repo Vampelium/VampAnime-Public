@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VampAnime - Anime Details</title>
+    <meta name="description" content="VampAnime - Stream and track your favorite anime.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://graphql.anilist.co">
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="dns-prefetch" href="https://cdn.tailwindcss.com">
+    <link rel="dns-prefetch" href="https://graphql.anilist.co">
+    <link rel="modulepreload" href="./anilist.js">
+    <link rel="modulepreload" href="./tracker.js">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" as="style">
+    <link rel="prefetch" href="/watch.html" as="document">
+    <link rel="prefetch" href="/app.html" as="document">
+    <link rel="prefetch" href="/info.html" as="document">
+    <script src ="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        
+        .glass-ui {
+            background: rgba(26, 26, 26, 0.6); 
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1rem; 
+        }
+
+        
+        .background-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .background-glow::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background-image: radial-gradient(circle, rgba(236, 72, 153, 0.3) 0%, rgba(236, 72, 153, 0) 60%);
+            top: -100px;
+            left: -100px;
+            animation: glow-move 25s infinite;
+        }
+        
+        .background-glow::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background-image: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0) 70%);
+            bottom: -100px;
+            right: -100px;
+            animation: glow-move-2 30s infinite;
+        }
+
+        @keyframes glow-move {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(30vw, 40vh) rotate(90deg); }
+            50% { transform: translate(60vw, 10vh) rotate(180deg); }
+            75% { transform: translate(20vw, 80vh) rotate(270deg); }
+        }
+        
+        @keyframes glow-move-2 {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-40vw, -30vh) rotate(-90deg); }
+            50% { transform: translate(-20vw, 20vh) rotate(-180deg); }
+            75% { transform: translate(-50vw, -50vh) rotate(-270deg); }
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ec4899;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f472b6;
+        }
+
+        
+        .hero-section {
+            height: 60vh;
+            min-height: 450px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to top, #0a0a0a 5%, transparent 50%),
+                        linear-gradient(to right, #0a0a0a 10%, transparent 60%);
+        }
+
+        .anime-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .anime-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(236, 72, 153, 0.4);
+        }
+        
+        .carousel-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none; 
+        }
+        
+        .carousel-container::-webkit-scrollbar {
+            display: none; 
+        }
+        
+        
+        #details-view {
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        .btn-primary {
+            background-color: #ec4899;
+            color: white;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #f472b6;
+        }
+
+        .btn-secondary {
+            background-color: rgba(75, 85, 99, 0.5);
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(107, 114, 128, 0.5);
+        }
+
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="background-glow"></div>
+
+    
+    <div id="app-container" class="w-full min-h-screen">
+        
+        
+        <header id="app-header" class="glass-ui fixed top-4 left-4 right-4 z-50 p-4 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <h1 class="text-2xl font-black text-pink-400 tracking-wider">VampAnime</h1>
+                <nav class="hidden md:flex items-center gap-6 text-gray-300">
+                    <a href="/app" class="hover:text-pink-400 transition-colors">Home</a>
+                    <a href="#" class="hover:text-pink-400 transition-colors">Browse</a>
+                    <a href="/tracker" class="hover:text-pink-400 transition-colors">My List</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search..." class="glass-ui bg-transparent border-none rounded-full py-2 px-4 w-40 md:w-64 focus:ring-2 focus:ring-pink-400 focus:outline-none transition-all duration-300">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                </div>
+                <a href="/account" class="text-2xl text-gray-300 hover:text-pink-400 cursor-pointer transition-colors"><i class="fa-solid fa-user"></i></a>
+            </div>
+        </header>
+
+        
+        <main id="main-content" class="pt-28">
+            <div class="container mx-auto px-4 py-8">
+                <button id="back-to-home" class="absolute top-6 left-6 flex items-center gap-2 text-lg btn-secondary py-2 px-4 rounded-full">
+                    <i class="fa-solid fa-arrow-left"></i> Back
+                </button>
+
+                <div id="anime-details-container" class="w-full max-w-5xl mx-auto mt-16 glass-ui p-6 md:p-8 flex flex-col md:flex-row gap-8">
+                    <div class="flex-shrink-0 w-full md:w-1/3">
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-full w-full"></div>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-3/4"></div>
+                        <div class="flex items-center gap-4 mt-2 mb-4 text-gray-400">
+                            <div class="mb-2 p-3 aspect-square bg-gray-700 rounded-full ghost-loading h-6"></div>
+                            <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-6 w-1/2"></div>
+                            <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-6 w-full"></div>
+                        </div>
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-24 w-full"></div>
+                        
+                        <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-6 w-1/4"></div>
+                        <div class="flex gap-4">
+                            <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                            <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-12 w-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <section id="related-anime-section" class="mt-12">
+                    <h3 class="text-2xl font-bold mb-4 text-pink-300">More Like This</h3>
+                    <div id="related-anime-carousel" class="carousel-container flex gap-4 overflow-x-auto pb-4">
+                        <div class="anime-card flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden glass-ui">
+                            <div class="w-full h-64 bg-gray-700 rounded-lg ghost-loading"></div>
+                            <div class="p-3">
+                                <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-6 w-full"></div>
+                                <div class="mb-2 p-3 bg-gray-700 rounded-md ghost-loading h-4 w-1/2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        
+    </div>
+
+    <script type="module">
+        import { fetchAnimeById, fetchAnimeByGenre, fetchTrendingAnime } from './anilist.js';
+        import { getProgress, setProgress } from './tracker.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const animeId = urlParams.get('id');
+
+            const animeDetailsContainer = document.getElementById('anime-details-container');
+            const relatedAnimeCarousel = document.getElementById('related-anime-carousel');
+            const backToHomeBtn = document.getElementById('back-to-home');
+            const searchInput = document.getElementById('search-input');
+
+            if (!animeId) {
+                animeDetailsContainer.innerHTML = '<p class="text-red-400">Anime ID not found in URL.</p>';
+                return;
+            }
+
+            
+            async function renderAnimeDetails(id) {
+                const anime = await fetchAnimeById(id);
+                if (!anime) {
+                    animeDetailsContainer.innerHTML = '<p class="text-red-400">Anime not found.</p>';
+                    return;
+                }
+
+                const title = anime.title.english || anime.title.romaji;
+                const progress = getProgress(id);
+
+                animeDetailsContainer.innerHTML = `
+                    <div class="flex-shrink-0 w-full md:w-1/3">
+                        <img src="${anime.coverImage.large}" alt="${title}" class="w-full h-auto rounded-lg shadow-lg" loading="eager" decoding="async" fetchpriority="high">
+                    </div>
+                    <div class="flex-grow">
+                        <h2 class="text-3xl md:text-4xl font-bold text-white mb-2">${title}</h2>
+                        <div class="flex items-center gap-4 mt-2 mb-4 text-gray-400">
+                            <span><i class="fa-solid fa-star text-pink-400"></i> ${anime.averageScore || 'N/A'}</span>
+                            <span>${anime.episodes || 'TBA'} Episodes</span>
+                            ${anime.genres ? `<span>${anime.genres.join(', ')}</span>` : ''}
+                        </div>
+                        <p class="text-gray-300 mb-6">${anime.description || ''}</p>
+                        
+                        <p class="mb-4">Progress: <input id="progress-input" type="number" min="0" max="${anime.episodes}" value="${progress}" class="text-white w-20 p-1 rounded h-6 glass-ui" /> / ${anime.episodes || 'TBA'}</p>
+                        <div class="flex gap-4">
+                            <button id="watch-now-btn" class="btn-primary rounded-full py-3 px-6 text-lg font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-play-circle"></i> Watch Now
+                            </button>
+                            <button id="save-progress-btn" class="btn-secondary rounded-full py-3 px-6 text-lg font-semibold flex items-center gap-2">
+                                <i class="fa-solid fa-bookmark"></i> Save Progress
+                            </button>
+                        </div>
+                    </div>
+                `;
+
+                document.getElementById('watch-now-btn').addEventListener('click', () => {
+                    window.location.href = `/watch?id=${anime.id}&episode=1`;
+                });
+
+                document.getElementById('save-progress-btn').addEventListener('click', () => {
+                    const value = parseInt(document.getElementById('progress-input').value) || 0;
+                    setProgress(anime.id, value);
+                    alert('Progress saved!');
+                });
+
+                
+                renderRelatedAnime(anime.genres[0], anime.id);
+            }
+
+            function createAnimeCard(anime) {
+                const title = anime.title.english || anime.title.romaji;
+                return `
+                    <div class="anime-card flex-shrink-0 w-48 md:w-56 rounded-lg overflow-hidden glass-ui" onclick="window.location.href='/anime_details?id=${anime.id}'">
+                        <img src="${anime.coverImage.large}" alt="${title}" class="w-full h-auto object-cover" loading="lazy" decoding="async" fetchpriority="low">
+                        <div class="p-3">
+                            <h4 class="font-bold text-white truncate">${title}</h4>
+                            <p class="text-sm text-gray-400">${anime.genres[0] || ''}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            async function renderRelatedAnime(genre, currentAnimeId) {
+                let relatedAnime = [];
+                if (genre) {
+                    relatedAnime = await fetchAnimeByGenre(genre, 1, 10);
+                }
+                
+                if (!relatedAnime || relatedAnime.length < 5) {
+                    const trending = await fetchTrendingAnime(1, 10);
+                    relatedAnime = [...relatedAnime, ...trending];
+                }
+
+                
+                relatedAnime = relatedAnime.filter(anime => anime.id !== parseInt(currentAnimeId));
+                
+                relatedAnimeCarousel.innerHTML = relatedAnime.slice(0, 10).map(createAnimeCard).join('');
+            }
+
+            backToHomeBtn.addEventListener('click', () => {
+                window.location.href = '/app';
+            });
+
+            
+            searchInput.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    const query = searchInput.value.trim();
+                    if (query) {
+                        window.location.href = `/info?search=${encodeURIComponent(query)}`;
+                    }
+                }
+            });
+
+            renderAnimeDetails(animeId);
+        });
+    </script>
+
+</body>
+</html>
